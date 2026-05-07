@@ -1,0 +1,15 @@
+sector,sector_count,sector_avg_pe,sector_avg_pb,sector_avg_yield,sector_avg_fund_score,sector_avg_tech_score,sector_avg_trend_score,sector_avg_30d_return,sector_momentum
+Bank,7,5.31,0.76,5.85,73.99,56.85,48.97,7.56,54.42
+Ceramics Sector,2,161.4,1.01,0.58,43.54,67.16,87.16,21.29,86.49
+Engineering,7,45.35,1.83,0.09,43.65,71.1,93.4,26.57,93.75
+Food & Allied,3,19.12,5.9,0.25,51.57,73.25,100.0,20.38,93.59
+Fuel & Power,3,9.12,1.27,1.23,59.87,63.32,78.26,10.56,74.0
+IT Sector,1,23.41,1.55,0.98,40.12,69.75,100.0,24.88,96.59
+Insurance,9,18.35,1.97,2.56,54.76,68.5,95.66,27.52,95.74
+Miscellaneous,4,-101.36,3.0,1.01,48.24,62.36,63.95,9.87,64.95
+Paper & Printing,2,110.04,2.88,0.55,44.62,73.46,94.32,8.65,82.36
+Pharmaceuticals & Chemicals,9,19.52,1.51,1.04,45.18,61.78,60.02,9.0,62.01
+Services & Real Estate,2,15.98,1.13,3.36,57.75,68.56,83.75,3.64,72.68
+Tannery Industries,1,1320.0,6.27,0.07,51.96,62.75,100.0,15.98,90.65
+Telecommunication,1,18.66,2.22,5.91,70.05,52.17,5.69,4.96,26.72
+Textile,9,20.32,0.9,3.11,55.43,66.47,65.54,22.13,74.08

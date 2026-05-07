@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>DSE AI Trader — 2026-05-07</title>
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --accent:#22d3ee;
+          --green:#22c55e; --red:#ef4444; --yellow:#eab308; }
+  body { margin:0; font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--text); }
+  header { padding:24px 32px; border-bottom:1px solid #334155; background:linear-gradient(135deg,#0f172a,#1e3a8a); }
+  h1 { margin:0; font-size:24px; }
+  .sub { color:var(--muted); font-size:14px; margin-top:4px; }
+  main { padding:24px 32px; max-width:1500px; margin:0 auto; }
+  section { background:var(--card); border-radius:12px; padding:20px; margin-bottom:24px;
+            border:1px solid #334155; }
+  section h2 { margin:0 0 16px 0; font-size:18px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th { text-align:left; padding:8px 10px; background:#0f172a; color:var(--muted);
+       font-weight:600; border-bottom:1px solid #334155; position:sticky; top:0; }
+  td { padding:8px 10px; border-bottom:1px solid #334155; }
+  tr:hover { background:#334155; }
+  .buy { color:var(--green); font-weight:600; }
+  .sell { color:var(--red); font-weight:600; }
+  .hold { color:var(--yellow); font-weight:600; }
+  .conf { display:inline-block; padding:2px 8px; border-radius:6px;
+          background:#0f172a; font-weight:600; }
+  .pos { color:var(--green); }
+  .neg { color:var(--red); }
+  .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:20px; }
+  .stat { background:var(--card); padding:14px; border-radius:8px; border:1px solid #334155; }
+  .stat .label { color:var(--muted); font-size:12px; text-transform:uppercase; }
+  .stat .value { font-size:22px; font-weight:700; margin-top:4px; }
+  .pill { background:#0f172a; padding:2px 8px; border-radius:99px; font-size:11px;
+          color:var(--accent); border:1px solid #334155; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .reason { color:var(--muted); font-size:12px; max-width:380px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>📈 DSE AI Trader — Daily Recommendations</h1>
+  <div class="sub">Run at 2026-05-07 18:15:45 · Universe: 60 stocks ·
+    Fundamentals: 60 tickers · ML AUC: —</div>
+</header>
+<main>
+  <div class="grid">
+    <div class="stat"><div class="label">DSEX</div>
+      <div class="value">5,234.10</div>
+      <div class="sub neg">-14.27 (-0.27%)</div>
+    </div>
+    <div class="stat"><div class="label">Total Turnover</div>
+      <div class="value">৳8449.2950 Cr</div></div>
+    <div class="stat"><div class="label">BUY signals</div>
+      <div class="value buy">1</div></div>
+    <div class="stat"><div class="label">SELL signals</div>
+      <div class="value sell">1</div></div>
+  </div>
+
+  <section>
+    <h2>🟢 Top BUY Picks</h2>
+    
+    <table><thead><tr>
+      <th>#</th><th>Ticker</th><th>Sector</th><th>Close</th><th>Target</th><th>Stop</th>
+      <th>Upside</th><th>Conf</th><th>Risk</th><th>Reasoning</th>
+    </tr></thead><tbody>
+    
+      <tr>
+        <td>1</td>
+        <td><strong><a href="charts/NCCBANK.html">NCCBANK</a></strong>
+            <div class="sub">National Credit And Commerce Bank Limited</div></td>
+        <td><span class="pill">Bank</span></td>
+        <td>৳16.5</td>
+        <td>৳18.2</td>
+        <td>৳15.5</td>
+        <td class="pos">+10.3%</td>
+        <td><span class="conf">61</span></td>
+        <td>LOW</td>
+        <td class="reason">🟢 BUY | P/E 7.9 · P/B 0.6 · yield 10.3% · RSI 67 · risk LOW · positive title</td>
+      </tr>
+    
+    </tbody></table>
+  </section>
+
+  <section>
+    <h2>🔴 Top SELL Picks</h2>
+    
+    <table><thead><tr>
+      <th>#</th><th>Ticker</th><th>Sector</th><th>Close</th><th>Conf</th>
+      <th>Risk</th><th>Reasoning</th>
+    </tr></thead><tbody>
+    
+      <tr>
+        <td>1</td>
+        <td><strong>ORIONINFU</strong>
+            <div class="sub">Orion Infusion Ltd.</div></td>
+        <td><span class="pill">Pharmaceuticals & Chemicals</span></td>
+        <td>৳307.0</td>
+        <td><span class="conf">36</span></td>
+        <td>LOW</td>
+        <td class="reason">🔴 SELL | P/E 162.1 · P/B 18.9 · yield 0.7% · RSI 35 · risk LOW · shooting_star · positive title</td>
+      </tr>
+    
+    </tbody></table>
+  </section>
+
+  <section>
+    <h2>🟡 HOLD Watchlist (top 20 by confidence)</h2>
+    <table><thead><tr>
+      <th>#</th><th>Ticker</th><th>Sector</th><th>Close</th><th>Conf</th><th>Risk</th><th>Note</th>
+    </tr></thead><tbody>
+    
+      <tr>
+        <td>1</td>
+        <td><strong>BPPL</strong></td>
+        <td><span class="pill">Fuel & Power</span></td>
+        <td>৳16.2</td>
+        <td><span class="conf">60</span></td>
+        <td>LOW</td>
+        <td class="reason">🟡 HOLD | P/E 4.2 · P/B 0.5 · yield 1.2% · RSI 58 · risk LOW</td>
+      </tr>
+    
+      <tr>
+        <td>2</td>
+        <td><strong>UTTARABANK</strong></td>
+        <td><span class="pill">Bank</span></td>
+        <td>৳26.0</td>
+        <td><span class="conf">58</span></td>
+        <td>LOW</td>
+        <td class="reason">🟡 HOLD | P/E 5.3 · P/B 0.8 · yield 1.9% · RSI 62 · risk LOW · doji</td>
+      </tr>
+    
+      <tr>
+        <td>3</td>
+        <td><strong>EHL</strong></td>
+        <td><span class="pill">Services & Real Estate</span></td>
+        <td>৳83.4</td>
+        <td><span class="conf">57</span></td>
+        <td>LOW</td>
+        <td class="reason">🟡 HOLD | P/E 9.4 · P/B 0.9 · yield 3.0% · RSI 63 · vol spike · risk LOW · doji · positive title</td>
+      </tr>
+    
+      <tr>
+        <td>4</td>
+        <td><strong>SINOBANGLA</strong></td>
+        <td><span class="pill">Miscellaneous</span></td>
+        <td>৳53.2</td>
+        <td><span class="conf">57</span></td>
+        <td>LOW</td>
+        <td class="reason">🟡 HOLD | P/E 37.3 · P/B 2.0 · yield 1.9% · RSI 56 · risk LOW · bear_engulf · positive title</td>
+      </tr>
+    
+      <tr>
+        <td>5</td>
+        <td><strong>PURABIGEN</strong></td>
+        <td><span class="pill">Insurance</span></td>
+        <td>৳28.7</td>
+        <td><span class="conf">56</span></td>
+        <td>LOW</td>
+        <td class="reason">🟡 HOLD | P/E 17.5 · P/B 2.0 · yield 3.5% · RSI 73 · risk LOW · shooting_star</td>
+      </tr>
+    
+      <tr>
+        <td>6</td>
+        <td><strong>JANATAINS</strong></td>
+        <td><span class="pill">Insurance</span></td>
+        <td>৳35.7</td>
+        <td><span class="conf">56</span></td>
+        <td>LOW</td>
+        <td class="reason">🟡 HOLD | P/E 21.6 · P/B 2.3 · yield 2.8% · RSI 61 · risk LOW · doji</td>
+      </tr>
+    
+      <tr>
+        <td>7</td>
+        <td><strong>ROBI</strong></td>
+        <td><span class="pill">Telecommunication</span></td>
+        <td>৳29.6</td>
+        <td><span class="conf">56</span></td>
+        <td>LOW</td>
+        <td class="reason">🟡 HOLD | P/E 18.7 · P/B 2.2 · yield 5.9% · RSI 55 · risk LOW · bear_engulf · positive title</td>
+      </tr>
+    
+      <tr>
+        <td>8</td>
+        <td><strong>BBS</strong></td>
+        <td><span class="pill">Engineering</span></td>
+        <td>৳12.8</td>
+        <td><span class="conf">55</span></td>
+        <td>LOW</td>
+        <td class="reason">🟡 HOLD | P/B 1.2 · RSI 63 · risk LOW · doji · positive title</td>
+      </tr>
+    
+      <tr>
+        <td>9</td>
+        <td><strong>SIMTEX</strong></td>
+        <td><span class="pill">Textile</span></td>
+        <td>৳24.5</td>
+        <td><span class="conf">55</span></td>
+        <td>LOW</td>
+        <td class="reason">🟡 HOLD | P/E 19.1 · P/B 1.1 · yield 4.1% · RSI 52 · risk LOW</td>
+      </tr>
+    
+      <tr>
+        <td>10</td>
+        <td><strong>JAMUNABANK</strong></td>
+        <td><span class="pill">Bank</span></td>
+        <td>৳25.0</td>
+        <td><span class="conf">55</span></td>
+        <td>LOW</td>
+        <td class="reason">🟡 HOLD | P/E 4.2 · P/B 0.9 · yield 11.6% · RSI 60 · risk LOW · bear_engulf · positive title</td>
+      </tr>
+    
+      <tr>
+        <td>11</td>
+        <td><strong>BRACBANK</strong></td>
+        <td><span class="pill">Bank</span></td>
+        <td>৳73.0</td>
+        <td><span class="conf">55</span></td>
+        <td>LOW</td>
+        <td class="reason">🟡 HOLD | P/E 8.6 · P/B 1.4 · yield 2.1% · RSI 50 · risk LOW · positive title</td>
+      </tr>
+    
+      <tr>
+        <td>12</td>
+        <td><strong>SALVO</strong></td>
+        <td><span class="pill">Pharmaceuticals & Chemicals</span></td>
+        <td>৳34.8</td>
+        <td><span class="conf">55</span></td>
+        <td>LOW</td>
+        <td class="reason">🟡 HOLD | P/E 60.7 · P/B 2.1 · yield 0.7% · RSI 63 · vol spike · risk LOW · bear_engulf · positive title</td>
+      </tr>
+    
+      <tr>
+        <td>13</td>
+        <td><strong>SPCL</strong></td>
+        <td><span class="pill">Fuel & Power</span></td>
+        <td>৳53.0</td>
+        <td><span class="conf">54</span></td>
+        <td>LOW</td>
+        <td class="reason">🟡 HOLD | P/E 9.1 · P/B 1.3 · yield 3.8% · RSI 51 · risk LOW · shooting_star</td>
+      </tr>
+    
+      <tr>
+        <td>14</td>
+        <td><strong>SAIHAMCOT</strong></td>
+        <td><span class="pill">Textile</span></td>
+        <td>৳21.4</td>
+        <td><span class="conf">54</span></td>
+        <td>LOW</td>
+        <td class="reason">🟡 HOLD | P/E 20.3 · P/B 0.6 · yield 3.3% · RSI 54 · risk LOW · bear_engulf · positive title</td>
+      </tr>
+    
+      <tr>
+        <td>15</td>
+        <td><strong>DUTCHBANGL</strong></td>
+        <td><span class="pill">Bank</span></td>
+        <td>৳42.7</td>
+        <td><span class="conf">54</span></td>
+        <td>LOW</td>
+        <td class="reason">🟡 HOLD | P/E 7.2 · P/B 0.7 · yield 5.9% · RSI 57 · vol spike · risk LOW</td>
+      </tr>
+    
+      <tr>
+        <td>16</td>
+        <td><strong>BDTHAIFOOD</strong></td>
+        <td><span class="pill">Food & Allied</span></td>
+        <td>৳21.5</td>
+        <td><span class="conf">53</span></td>
+        <td>LOW</td>
+        <td class="reason">🟡 HOLD | P/B 1.8 · RSI 64 · risk LOW</td>
+      </tr>
+    
+      <tr>
+        <td>17</td>
+        <td><strong>SONARBAINS</strong></td>
+        <td><span class="pill">Insurance</span></td>
+        <td>৳37.1</td>
+        <td><span class="conf">53</span></td>
+        <td>LOW</td>
+        <td class="reason">🟡 HOLD | P/E 21.1 · P/B 1.8 · yield 2.7% · RSI 70 · Donchian breakout↑ · vol spike · risk LOW</td>
+      </tr>
+    
+      <tr>
+        <td>18</td>
+        <td><strong>MONOSPOOL</strong></td>
+        <td><span class="pill">Paper & Printing</span></td>
+        <td>৳100.9</td>
+        <td><span class="conf">53</span></td>
+        <td>LOW</td>
+        <td class="reason">🟡 HOLD | P/E 22.7 · P/B 2.4 · yield 0.5% · RSI 55 · risk LOW · bear_engulf · positive title</td>
+      </tr>
+    
+      <tr>
+        <td>19</td>
+        <td><strong>BXPHARMA</strong></td>
+        <td><span class="pill">Pharmaceuticals & Chemicals</span></td>
+        <td>৳122.6</td>
+        <td><span class="conf">53</span></td>
+        <td>LOW</td>
+        <td class="reason">🟡 HOLD | P/E 8.4 · P/B 1.1 · yield 3.3% · RSI 60 · risk LOW</td>
+      </tr>
+    
+      <tr>
+        <td>20</td>
+        <td><strong>MALEKSPIN</strong></td>
+        <td><span class="pill">Textile</span></td>
+        <td>৳28.7</td>
+        <td><span class="conf">53</span></td>
+        <td>LOW</td>
+        <td class="reason">🟡 HOLD | P/E 5.3 · P/B 0.4 · yield 3.5% · RSI 61 · vol spike · risk LOW</td>
+      </tr>
+    
+    </tbody></table>
+  </section>
+
+  <section>
+    <h2>🌐 Sector heatmap</h2>
+    <p><a href="charts/_sector_heatmap.html">Open sector heatmap →</a></p>
+    <p><a href="charts/_correlation.html">Open correlation matrix →</a></p>
+    <p><a href="charts/_dashboard.html">Open recommendation dashboard →</a></p>
+  </section>
+</main>
+</body></html>

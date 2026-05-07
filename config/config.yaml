@@ -1,0 +1,126 @@
+# =============================================================
+# DSE AI Trader — main configuration
+# All tunable parameters live here. Override via env or CLI.
+# =============================================================
+
+api:
+  base_url: "https://stocknow.com.bd/api/v1"
+  user_agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 DSE-AI-Trader/1.0"
+  timeout_seconds: 25
+  concurrency: 16             # max parallel requests
+  retries: 3
+  retry_backoff_seconds: 1.5
+  cache_dir: "data/cache"
+  cache_ttl_seconds: 300       # 5 min for live data
+  history_cache_ttl_seconds: 21600   # 6 hr for daily bars
+
+universe:
+  # Filter the 473 instruments down to a tradeable universe
+  exclude_categories: ["Z"]    # Z = junk / non-compliant
+  exclude_sme: true            # SME board (illiquid)
+  exclude_sectors: [4, 5, 14, 22]   # bonds, debentures, MFs, treasury
+  min_avg_daily_value_lacs: 5      # skip <5 lac BDT/day liquidity
+  min_history_bars: 60         # need at least 60 daily bars
+  include_indices: ["DSEX", "DS30", "DSES"]  # for context
+
+indicators:
+  sma_periods: [10, 20, 50, 100, 200]
+  ema_periods: [9, 21, 50]
+  rsi_period: 14
+  macd: { fast: 12, slow: 26, signal: 9 }
+  bollinger: { period: 20, num_std: 2 }
+  atr_period: 14
+  stoch: { k: 14, d: 3 }
+  volume_spike_lookback: 20
+  volume_spike_multiplier: 2.0
+  breakout_lookback: 55         # Donchian-style channel
+
+fundamental:
+  # Scoring weights (sum = 1)
+  weights:
+    pe: 0.18
+    eps_growth: 0.16
+    nav_discount: 0.12
+    dividend: 0.12
+    quarterly_trend: 0.12
+    profitability: 0.10
+    capital_quality: 0.10
+    ownership: 0.10
+  pe_thresholds:        # P/E bands → score 0-100
+    excellent: 8
+    good: 15
+    fair: 25
+    poor: 40
+  dividend_yield_target: 0.05    # 5% yield = full points
+  face_value_default: 10         # BDT, used when nv missing
+
+technical:
+  weights:
+    trend: 0.25
+    momentum: 0.20
+    macd: 0.15
+    rsi: 0.10
+    bollinger: 0.10
+    volume: 0.10
+    breakout: 0.10
+  rsi_buy: 30
+  rsi_sell: 70
+  trend_lookback: 50
+
+risk:
+  vol_lookback: 30
+  max_acceptable_volatility: 0.06    # 6% daily stdev = high risk
+  manipulation_zscore_threshold: 4.0
+  min_liquidity_value_lacs: 5
+
+ml:
+  enabled: true
+  forecast_horizon_days: 5
+  train_test_split: 0.2
+  walk_forward_folds: 3
+  models: ["xgb", "lgbm", "rf"]
+  feature_lookback: 60
+  min_samples_for_training: 120
+  model_dir: "models/saved"
+
+lstm:
+  enabled: true
+  sequence_length: 30
+  forecast_horizon: 5
+  hidden_size: 64
+  num_layers: 2
+  dropout: 0.2
+  epochs: 20
+  batch_size: 32
+  learning_rate: 0.001
+  device: "auto"        # auto | cpu | cuda
+
+scoring:
+  composite_weights:
+    fundamental: 0.30
+    technical: 0.25
+    momentum: 0.10
+    ml: 0.20
+    lstm: 0.10
+    sentiment: 0.05
+  buy_threshold: 70
+  sell_threshold: 30
+  risk_penalty_factor: 0.5      # confidence *= (1 - risk*penalty)
+
+recommendations:
+  top_buys: 10
+  top_sells: 5
+  target_price_atr_multiple: 2.5
+  stop_loss_atr_multiple: 1.5
+
+reporting:
+  output_dir: "reports/output"
+  charts_dir: "charts/output"
+  formats: ["html", "csv", "xlsx"]
+  generate_per_stock_charts: true
+  per_stock_chart_limit: 15      # only top recs
+
+alerts:
+  enabled: false
+  channels: []                  # ["email", "telegram", "console"]
+  min_confidence_for_alert: 80
